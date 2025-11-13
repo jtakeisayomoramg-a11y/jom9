@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<title>じょーM開催できるかな</title>
+</head>
+<body>
+
+<div id="inputSection">
+  <h2>問題を解いて4桁の数字を入力してください</h2>
+  <input type="password" id="codeInput" maxlength="4" pattern="\d{4}" placeholder="4桁の数字" />
+  <button onclick="checkCode()">開く</button>
+</div>
+
+<div id="welcomeSection" style="display:none;">
+  <h1>パスワード認証成功！ようこそ！</h1>
+  <p>じょーは教室の外にいます。</p>
+  <p>迎えに来てね。</p>
+</div>
+
+<script>
+function checkCode() {
+  const input = document.getElementById('codeInput').value;
+  const correctCode = "5651"; // 正しい4桁の数字を設定
+  if (input === correctCode) {
+    // 入力欄を非表示にしてメッセージを表示
+    document.getElementById('inputSection').style.display = "none";
+    document.getElementById('welcomeSection').style.display = "block";
+  } else {
+    alert("4桁の数字が違います。これではコマ練を始められません。");
+  }
+}
+</script>
+
+</body>
+</html>
